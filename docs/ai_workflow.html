@@ -38,8 +38,8 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <h1>AI agent workflow 紀錄</h1>
 <p>工具：Claude Code（桌面版 Code 分頁），模型 Claude Opus 5.5（<code>claude-opus-5-5</code>），2026-11-23。付費：使用者個人訂閱方案；未呼叫額外付費 API。資料 API（Yahoo／TWSE／FRED）皆免費公開端點。</p>
 <p>一條完整的 <strong>規劃 → 審查 → 實作 → 測試 → 修正</strong> 流程，每一步標出人工決策點（🧑）與產出證據。</p>
-<pre><code>Define ──► Plan ──► Review ──► Code ──► Test ──► Fix ──► Reflect
-  🧑         🤖       🧑         🤖       🤖+🧑     🤖       🧑</code></pre>
+<p><img src="diagrams/ai_workflow.svg" alt="AI 協作流程圖：定義、規劃、審查、實作、測試、修正、反思七步，橘色為人工決策、藍色為 AI 執行、紫色為人機協作" style="max-width:100%;height:auto"></p>
+<p>圖：橘色＝人工決策、藍色＝AI 執行、紫色＝人機協作；虛線為退回修改與修正後重跑。原始碼 <code>diagrams/ai_workflow.mmd</code>。</p>
 <h2>1. Define：釐清問題（人工決策主導）</h2>
 <div class="tbl"><table><thead><tr><th>時間</th><th>事件</th><th>證據</th></tr></thead><tbody><tr><td>開始</td><td>使用者提供：Ticker Volatility.xlsm、課程指引截圖，要求「資料分析」與「工具使用過程紀錄」</td><td>對話</td></tr><tr><td>—</td><td>Agent 依專案規則先問 10 題澄清題（分三輪 4＋4＋2）</td><td>decisions.md D-01..D-06</td></tr><tr><td>🧑</td><td>研究問題：使用者先提「判斷波動是否極端、是否遵循常態」，並授權 agent 給更好界定</td><td>D-01</td></tr><tr><td>🧑</td><td>使用者補上完整課程指引 PDF（27 頁），agent 讀完後發現「至少 3 份資料、2 個獨立來源」門檻</td><td>D-03</td></tr><tr><td>🧑</td><td>採用 agent 提的收斂版問題（加入基準＝常態、對照＝t／歷史、70/30 樣本外驗證）</td><td>D-01</td></tr></tbody></table></div>
 <h2>2. Plan：拆解任務</h2>

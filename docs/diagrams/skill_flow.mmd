@@ -1,0 +1,30 @@
+%% return-distribution-check 技能執行流程（每道關卡失敗即停止，不產生統計量）
+flowchart TD
+    IN["輸入 CSV<br/>欄位：date、close"]
+    G1["① 完整性關卡<br/>解析日期，計算缺值、<br/>非正價格與重複日期"]
+    Q1{"有重複日期？"}
+    G2["② 樣本數關卡"]
+    Q2{"報酬筆數少於 250？"}
+    G3["③ 變異數關卡"]
+    Q3{"變異數為零？"}
+    DG["④ 診斷統計<br/>標準差、偏態、超額峰態、<br/>JB 檢定、Ljung-Box（平方報酬）、<br/>超出 1／2／3 SD 比例與 Wilson 區間"]
+    FL["⑤ 標記（提醒，非結論）<br/>厚尾、波動群聚、未見偏離常態"]
+    OK["輸出報告 .md 與 .json<br/>結束碼 0"]
+    S1["停止，結束碼 2<br/>回報重複日期，不自動刪除"]
+    S2["停止，結束碼 2<br/>樣本太短，3 SD 頻率無意義"]
+    S3["停止，結束碼 2<br/>價格不變，無法計算"]
+
+    IN --> G1 --> Q1
+    Q1 -- 是 --> S1
+    Q1 -- 否 --> G2 --> Q2
+    Q2 -- 是 --> S2
+    Q2 -- 否 --> G3 --> Q3
+    Q3 -- 是 --> S3
+    Q3 -- 否 --> DG --> FL --> OK
+
+    classDef stop fill:#fde2e2,stroke:#b91c1c,stroke-width:2px,color:#1a1a1a
+    classDef pass fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#1a1a1a
+    classDef step fill:#ffffff,stroke:#555555,color:#1a1a1a
+    class S1,S2,S3 stop
+    class OK pass
+    class IN,G1,G2,G3,DG,FL step

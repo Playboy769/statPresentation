@@ -63,6 +63,11 @@ def inline(text: str, link_map) -> str:
         label, url = m.group(1), m.group(2)
         return f'<a href="{html.escape(link_map(url))}">{label}</a>'
 
+    def image(m):
+        alt, src = m.group(1), m.group(2)
+        return f'<img src="{html.escape(src)}" alt="{alt}" style="max-width:100%;height:auto">'
+
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image, t)
     t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
     return re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{html.escape(codes[int(m.group(1))])}</code>", t)
 

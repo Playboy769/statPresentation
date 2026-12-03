@@ -1,0 +1,29 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Microsoft JhengHei, Noto Sans TC, PingFang TC, sans-serif",
+    "fontSize": "15px",
+    "primaryColor": "#ffffff",
+    "primaryBorderColor": "#555555",
+    "lineColor": "#555555",
+    "textColor": "#1a1a1a",
+    "activeTaskBkgColor": "#fde7cf",
+    "activeTaskBorderColor": "#c86400",
+    "doneTaskBkgColor": "#dddddd",
+    "doneTaskBorderColor": "#777777",
+    "critBkgColor": "#c86400",
+    "critBorderColor": "#c86400"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "basis",
+    "wrappingWidth": 320
+  },
+  "gantt": {
+    "barHeight": 22,
+    "fontSize": 13,
+    "sectionFontSize": 14,
+    "leftPadding": 130,
+    "useWidth": 1100
+  }
+}

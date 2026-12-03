@@ -45,6 +45,8 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <h2>Input</h2>
 <p>CSV with columns <code>date</code> and <code>close</code> (daily, any order). Optional extra columns are ignored.</p>
 <h2>Steps (what the script does, in order)</h2>
+<p><img src="../../docs/diagrams/skill_flow.svg" alt="技能執行流程圖：三道關卡任一失敗即以結束碼 2 停止，全部通過才計算診斷統計並輸出報告" style="max-width:100%;height:auto"></p>
+<p>Flowchart source: <code>docs/diagrams/skill_flow.mmd</code>.</p>
 <ol><li><strong>Integrity gate</strong> - parse dates, count missing / non-positive closes, duplicate dates. Duplicate dates =&gt; STOP (exit 2): a duplicate would create a zero or double-counted return and inflate the join in <code>integrate.py</code>.</li><li><strong>Size gate</strong> - fewer than 250 returns =&gt; STOP (exit 2): JB and 3 SD frequencies are meaningless on a few months (expected 3 SD count &lt; 1).</li><li><strong>Variance gate</strong> - zero variance =&gt; STOP (exit 2).</li><li><strong>Diagnostics</strong> - n, SD, skew, excess kurtosis, Jarque-Bera p, Ljung-Box on squared returns (lag 10), and for k = 1, 2, 3: observed share of days with |r - mean| &gt; k SD vs the normal value, with Wilson 95% CI.</li><li><strong>Flags (not verdicts)</strong> - <code>FAT_TAILS</code> if excess kurtosis &gt; 1 and the 3 SD frequency CI lies above the normal value; <code>CLUSTERING</code> if Ljung-Box p &lt; 0.01; <code>NORMAL_OK</code> only if neither fires and JB p &gt; 0.05.</li></ol>
 <h2>Output</h2>
 <p><code>&lt;out&gt;.md</code> human-readable report + <code>&lt;out&gt;.json</code> machine-readable, same numbers. Exit code: 0 = ran, 2 = stopped by a gate (report explains why).</p>

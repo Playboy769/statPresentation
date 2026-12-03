@@ -24,6 +24,11 @@ Conclusions still come from `python/run_all.py` + `r/verify.R` and human review.
 CSV with columns `date` and `close` (daily, any order). Optional extra columns are ignored.
 
 ## Steps (what the script does, in order)
+
+![技能執行流程圖：三道關卡任一失敗即以結束碼 2 停止，全部通過才計算診斷統計並輸出報告](../../docs/diagrams/skill_flow.svg)
+
+Flowchart source: `docs/diagrams/skill_flow.mmd`.
+
 1. **Integrity gate** - parse dates, count missing / non-positive closes,
    duplicate dates. Duplicate dates => STOP (exit 2): a duplicate would create a
    zero or double-counted return and inflate the join in `integrate.py`.

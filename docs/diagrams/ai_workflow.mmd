@@ -1,0 +1,34 @@
+%% AI 協作流程：人工決策（橘）、AI 執行（藍）、人機協作（紫）
+flowchart TB
+  subgraph 流程 [" "]
+    direction LR
+    D["定義<br/>研究問題、統計假設<br/>與成功指標"]
+    P["規劃<br/>拆解資料、分析、測試<br/>分配 R／Python 任務"]
+    R["審查<br/>核定方法、資料來源<br/>與交付範圍"]
+    C["實作<br/>小步撰寫程式<br/>逐步跑通"]
+    T["測試<br/>已知答案、邊界、反例<br/>人工判讀失敗原因"]
+    F["修正<br/>依除錯紀錄修改<br/>重跑驗證"]
+    X["反思<br/>剩餘限制<br/>與下一步"]
+
+    D --> P --> R --> C --> T --> F --> X
+    F -. 重跑 .-> T
+    R -. 退回修改 .-> P
+  end
+  流程 ~~~ 圖例
+
+    subgraph 圖例
+        direction LR
+        L1["人工決策"]:::human
+        L2["AI 執行"]:::ai
+        L3["人機協作"]:::both
+        L1 ~~~ L2 ~~~ L3
+    end
+
+    classDef human fill:#fde7cf,stroke:#c86400,stroke-width:2px,color:#1a1a1a
+    classDef ai fill:#dbe9fb,stroke:#2563eb,stroke-width:2px,color:#1a1a1a
+    classDef both fill:#ece3f7,stroke:#7c3aed,stroke-width:2px,color:#1a1a1a
+    class D,R,X human
+    class P,C,F ai
+    class T both
+    style 圖例 fill:#ffffff,stroke:#cccccc
+    style 流程 fill:#ffffff,stroke:#ffffff
