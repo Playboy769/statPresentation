@@ -94,7 +94,7 @@
 <section id="summary">
   <h2><span class="n">1</span>專題摘要</h2>
   <p class="lead">股票、ETF 在二級市場每天漲跌，一般投資人卻難以判斷「跌 2% 算不算多」「連漲三天該不該追」。</p>
-  <p>本組開發 Excel 活頁簿 <strong>Ticker Volatility</strong>：輸入代號即自動取得 Yahoo 價格，只用平均、標準差、比例，在一頁回答這些問題，並以實際次數取代課本機率。以 SPY 驗證：近 2,000 日超出 3 個標準差的日子是常態預期的 5.6 倍，僅佔 1.5% 天數卻貢獻 37% 的波動；連漲連跌則與擲銅板無異。<strong>限制</strong>：只分析 SPY；活頁簿依賴 Yahoo 非官方介面，需 Windows 版 Excel 與網路。</p>
+  <p>本組開發 Excel 活頁簿 <strong>Ticker Volatility</strong>：輸入代號即自動取得 Yahoo 價格，只用平均、標準差、比例，在一頁回答這些問題，並以實際次數取代課本機率。以 SPY 驗證：近 2,000 日超出 3 個標準差的日子是常態預期的 5.6 倍，僅佔 1.5% 天數卻貢獻 37% 的波動；連漲連跌則與擲銅板無異。<strong>限制</strong>：只分析 SPY；活頁簿依賴 Yahoo 非官方介面，需 Windows 版 Excel 與網路；SPY 與 S&amp;P 500 指數在 2026-06-26 有一筆 −0.68 個百分點的差距查不到原因（<a href="docs/debug_log.html">debug_log D-06</a>）。</p>
   <div class="grid">
     <div class="card"><h4>使用者</h4><p>沒有程式與統計背景的一般投資人與同學</p></div>
     <div class="card"><h4>痛點</h4><p>只有模糊的「波動感」，不知道漲跌算不算異常</p></div>
@@ -109,10 +109,10 @@
   <div class="tbl"><table>
     <thead><tr><th>成員</th><th>負責項目</th><th>對應產出</th><th>審查人</th></tr></thead>
     <tbody>
-      <tr><td>統計二 陳韋齊、統計二 林家萱</td><td>產品開發</td><td class="l"><a href="product/README.html">product/</a>（活頁簿 VBA）</td><td class="todo">＿＿＿＿</td></tr>
-      <tr><td>統計二 陳韋齊、統計二 林家萱</td><td>問題與統計設計</td><td class="l"><a href="docs/results.html">docs/results.md</a>、報告參、伍</td><td class="todo">＿＿＿＿</td></tr>
-      <tr><td>統計二 陳韋齊、統計二 林家萱</td><td>資料、程式與測試</td><td class="l"><a href="python/run_all.py">python/</a>、<a href="r/verify.R">r/</a>、<a href="docs/test_plan.html">測試計畫</a></td><td class="todo">＿＿＿＿</td></tr>
-      <tr><td>統計二 陳韋齊、統計二 林家萱</td><td>AI 協作與整合溝通</td><td class="l"><a href="skills/return-distribution-check/SKILL.html">skills/</a>、<a href="docs/ai_workflow.html">AI 文件</a>、網站、簡報</td><td class="todo">＿＿＿＿</td></tr>
+      <tr><td>統計二 陳韋齊</td><td>產品開發</td><td class="l"><a href="product/README.html">product/</a>（活頁簿 VBA）</td><td>統計二 林家萱</td></tr>
+      <tr><td>統計二 林家萱</td><td>問題與統計設計</td><td class="l"><a href="docs/results.html">docs/results.md</a>、報告參、伍</td><td>統計二 陳韋齊</td></tr>
+      <tr><td>統計二 陳韋齊</td><td>資料、程式與測試</td><td class="l"><a href="python/run_all.py">python/</a>、<a href="r/verify.R">r/</a>、<a href="docs/test_plan.html">測試計畫</a></td><td>統計二 林家萱</td></tr>
+      <tr><td>統計二 林家萱</td><td>AI 協作與整合溝通</td><td class="l"><a href="skills/return-distribution-check/SKILL.html">skills/</a>、<a href="docs/ai_workflow.html">AI 文件</a>、網站、簡報</td><td>統計二 陳韋齊</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -183,8 +183,8 @@
   <h2><span class="n">4</span>報告與媒體</h2>
   <ul class="links">
     <li>書面報告：<a href="report/Report.pdf">Report.pdf</a>（<a href="report/Report.docx">Word 版</a>）</li>
-    <li>簡報（PPTX／PDF）：已完成</li>
-    <li>影片：已完成</li>
+    <li>簡報：<a href="slides/G19_Slides.pdf">G19_Slides.pdf</a>（15 頁）</li>
+    <li class="todo">影片雲端連結（Google 雲端硬碟，檢視者權限）：待補連結</li>
     <li class="todo">字幕或文字稿：待補</li>
   </ul>
 </section>
@@ -216,7 +216,22 @@ python -m unittest discover -s python/tests</pre>
 <!-- 6 -->
 <section id="history">
   <h2><span class="n">6</span>合作歷程</h2>
-  <p>本組無正式會議紀錄（無紀錄）。</p>
+  <p>本組沒有召開正式會議，以下為實際的非同步協作紀錄（依 GitHub commit 歷史整理，完整紀錄見 <a href="https://github.com/Playboy769/statPresentation/commits/main">commit 列表</a>）。組員之間的 LINE 文字討論未另行整理。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>日期</th><th>方式</th><th class="l">內容與決議</th></tr></thead>
+    <tbody>
+      <tr><td>11-23</td><td>GitHub commit</td><td class="l">初版分析管線：常態檢定與尾部低估分析（Python 主分析、R 獨立檢核）</td></tr>
+      <tr><td>11-23</td><td>GitHub commit</td><td class="l">建立檔案用途對照表，對應報告各章節</td></tr>
+      <tr><td>11-24</td><td>GitHub commit</td><td class="l">正式標的改 SPY、改用含息調整價 adjclose，訂 200／500／2,000 日三視窗</td></tr>
+      <tr><td>11-24</td><td>GitHub commit</td><td class="l">加入活頁簿原始碼與建置腳本；活頁簿每次抓價寫入隱藏 Manifest 工作表</td></tr>
+      <tr><td>11-24</td><td>GitHub commit</td><td class="l">書面報告完成並多次修訂：縮減篇幅、圖表中文化、產品與研究雙主軸</td></tr>
+      <tr><td>11-24</td><td>GitHub commit</td><td class="l">建立 index.htm 展示頁與文件 HTML 版</td></tr>
+      <tr><td>11-26</td><td>GitHub commit</td><td class="l">GitHub Pages 上線</td></tr>
+      <tr><td>12-03</td><td>GitHub commit</td><td class="l">新增 Mermaid 圖：AI 工作流程、技能流程、專案時程</td></tr>
+      <tr><td>12-18</td><td>GitHub commit</td><td class="l">補上組別與組員、AI 對話紀錄摘要</td></tr>
+      <tr><td>12-19</td><td>GitHub commit</td><td class="l">依簡報第 14 頁填入分工與交叉審查人；補簡報、renv.lock、授權</td></tr>
+    </tbody>
+  </table></div>
   <figure>
     <img src="docs/diagrams/timeline.svg" alt="專案時程甘特圖：上半為課程建議里程碑（11/12 至 12/27），下半為本組實際進度（11/23 分析管線、11/24 報告與網站、11/26 GitHub Pages 上線，之後為簡報影片與獨立重跑）">
     <figcaption>專案時程：課程里程碑與實際進度（原始碼 <a href="docs/diagrams/timeline.mmd">timeline.mmd</a>）</figcaption>
@@ -264,6 +279,7 @@ python -m unittest discover -s python/tests</pre>
   <h3>公開範圍與已知問題</h3>
   <ul class="links">
     <li>公開：程式、分析結果、報告與文件。不公開：Yahoo 原始價格檔（授權限制）。</li>
+    <li>授權：程式碼 MIT，文件、圖表與簡報 CC BY 4.0（<a href="LICENSE">LICENSE</a>）。R 套件版本：<a href="r/renv.lock">r/renv.lock</a>。</li>
     <li>已知問題：活頁簿依賴 Yahoo 非官方介面，介面改版時可能無法取得資料；只分析 SPY 一檔，結論不能直接推廣到個股。</li>
     <li>文件頁面（.html）由同名的 Markdown 原始檔以 <code>python python/md_to_html.py</code> 產生；修改 .md 後重跑即可更新。</li>
   </ul>

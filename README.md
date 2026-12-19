@@ -23,10 +23,10 @@
 
 | 成員 | 負責 | 審查 |
 |---|---|---|
-| 陳韋齊、林家萱 | 問題與統計設計 | ＿＿ |
-| 陳韋齊、林家萱 | 資料與程式實作 | ＿＿ |
-| 陳韋齊、林家萱 | 測試與 AI 協作 | ＿＿ |
-| 陳韋齊、林家萱 | 整合與溝通 | ＿＿ |
+| 陳韋齊 | 產品開發（活頁簿 VBA） | 林家萱 |
+| 林家萱 | 問題與統計設計 | 陳韋齊 |
+| 陳韋齊 | 資料、程式與測試（Python／R） | 林家萱 |
+| 林家萱 | AI 協作與整合溝通（網站、簡報） | 陳韋齊 |
 
 ## 資料來源與授權
 
@@ -49,7 +49,7 @@
   .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
   pip install -r requirements.txt
   ```
-- R：只用 base R＋MASS＋jsonlite，版本資訊在 `r/sessionInfo.txt`。尚未建立 `renv.lock`（見「已知問題」）。
+- R：只用 base R＋MASS＋jsonlite，套件版本鎖定在 `r/renv.lock`（可用 `renv::restore(lockfile = "r/renv.lock")` 還原），完整環境資訊在 `r/sessionInfo.txt`。
 - 活頁簿對帳（選用）：需 Windows＋Excel。腳本以 `AutomationSecurity = 1`（允許巨集）開啟活頁簿執行 `RunVT`，請只對自己信任的活頁簿**副本**使用。
 
 ## 執行順序（從 repo 根目錄）
@@ -103,10 +103,9 @@ SPY: n=1400 sd=1.2836% skew=-0.52 exkurt=11.89 JB p=0
 
 - 只有 SPY 一檔；結論不可外推到個股或其他市場。
 - SPY 與 S&P 500 指數 2026-06-26 一筆 −0.68 pp 差距尚未解釋（debug_log D-06）。
-- R 尚未建立 `renv.lock`（本機未安裝 renv）；目前以 `r/sessionInfo.txt` 記錄版本。
 - （2330 測試）TWSE 交叉驗證只涵蓋最近 24 個月，更早期間的 Yahoo 非交易日陳舊列無法檢出（debug_log D-04）。
 - 尚未由非作者依本 README 獨立重跑（排在 12/17 前）。
 
 ## 授權
 
-程式碼：待組員決定（建議 MIT）。文件與圖表：待定。第三方資料依各提供者條款，不隨 repo 散布。
+程式碼採 MIT 授權，文件、圖表與簡報採 CC BY 4.0，全文見 [LICENSE](LICENSE)。第三方資料依各提供者條款，不隨 repo 散布。
