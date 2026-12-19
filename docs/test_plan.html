@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 Rscript r/verify.R SPY                              # T15（需先跑 run_all.py）
 powershell -STA -File python/run_workbook_check.ps1 -Book &lt;活頁簿副本&gt; -Ticker SPY -Period 2000 -Out out.json   # T16（另跑 200、500）</code></pre>
 <h2>尚未做</h2>
-<ul><li>使用者測試（由非作者依 README 操作）——排在 12/17 前。</li><li>多個切點的穩健性檢查（只做了 70/30 一次）。</li></ul>
+<ul><li>使用者測試：12/19 由 3 個 AI 子代理依 README 在全新資料夾重跑（見 <a href="rerun_log.html">rerun_log.md</a>）；真人非作者操作尚未進行。</li><li>多個切點的穩健性檢查（只做了 70/30 一次）。</li></ul>
 </div>
 </body>
 </html>

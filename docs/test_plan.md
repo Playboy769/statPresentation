@@ -41,5 +41,5 @@ powershell -STA -File python/run_workbook_check.ps1 -Book <活頁簿副本> -Tic
 
 ## 尚未做
 
-- 使用者測試（由非作者依 README 操作）——排在 12/17 前。
+- 使用者測試：12/19 由 3 個 AI 子代理依 README 在全新資料夾重跑（見 [rerun_log.md](rerun_log.md)）；真人非作者操作尚未進行。
 - 多個切點的穩健性檢查（只做了 70/30 一次）。

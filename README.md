@@ -46,10 +46,10 @@
 - Python：
   ```
   python -m venv .venv
-  .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+  .venv\Scripts\activate          # Git Bash: source .venv/Scripts/activate；macOS/Linux: source .venv/bin/activate
   pip install -r requirements.txt
   ```
-- R：只用 base R＋MASS＋jsonlite，套件版本鎖定在 `r/renv.lock`（可用 `renv::restore(lockfile = "r/renv.lock")` 還原），完整環境資訊在 `r/sessionInfo.txt`。
+- R：`Rscript` 須在 PATH 上（Git Bash 找不到時改用完整路徑，例如 `"/c/Program Files/R/R-4.6.1/bin/Rscript.exe"`）。只用 base R＋MASS＋jsonlite，套件版本鎖定在 `r/renv.lock`（可用 `renv::restore(lockfile = "r/renv.lock")` 還原），完整環境資訊在 `r/sessionInfo.txt`。
 - 活頁簿對帳（選用）：需 Windows＋Excel。腳本以 `AutomationSecurity = 1`（允許巨集）開啟活頁簿執行 `RunVT`，請只對自己信任的活頁簿**副本**使用。
 
 ## 執行順序（從 repo 根目錄）
@@ -57,10 +57,10 @@
 | 步驟 | 指令 | 產出 | 約略時間 |
 |---|---|---|---|
 | 1 抓資料＋分析 | `python python/run_all.py` | `data/raw/`、`data/processed/`、`results/tables/`、`results/figures/` | 數十秒（台股代號另加 TWSE，每次請求間隔 3 秒） |
-| 1' 離線重跑 | `python python/run_all.py --offline` | 同上，用既有 raw | 數秒 |
+| 1' 離線重跑 | `python python/run_all.py --offline` | 同上，用既有 raw（全新 clone 沒有 raw，須先成功跑過步驟 1） | 數秒 |
 | 2 R 獨立檢核 | `Rscript r/verify.R SPY` | `results/tables/r_check_SPY.csv` | 數秒 |
 | 3 單元測試 | `python -m unittest discover -s python/tests -v` | 19 項 | 數秒 |
-| 4 skill | `python skills/return-distribution-check/make_test_inputs.py` 後依 [SKILL.md](skills/return-distribution-check/SKILL.md) 執行 | `results/skill/` | 數秒 |
+| 4 skill | 先 `python python/run_all.py --tickers 2330.TW`（產生 skill 測試需要的 2330 raw），再 `python skills/return-distribution-check/make_test_inputs.py`，之後依 [SKILL.md](skills/return-distribution-check/SKILL.md) 執行 | `results/skill/` | 數秒 |
 | 5 活頁簿對帳（選用） | `powershell -STA -File python/run_workbook_check.ps1 -Book <活頁簿副本.xlsm> -Ticker SPY -Period 2000 -Out out.json` | JSON | ~30 秒 |
 
 成果網站：`index.htm` 直接開啟即可；`docs/` 等文件的 `.html` 版由 `python python/md_to_html.py` 從同名 `.md` 產生，改了 `.md` 要重跑。
@@ -97,6 +97,7 @@ SPY: n=1400 sd=1.2836% skew=-0.52 exkurt=11.89 JB p=0
 | [docs/vibe_coding_log.md](docs/vibe_coding_log.md) | 自然語言迭代的版本紀錄 |
 | [docs/debug_log.md](docs/debug_log.md) | 實際發生的錯誤與修正 D-01..D-07 |
 | [docs/decisions.md](docs/decisions.md) | 決策紀錄與待追蹤 |
+| [docs/rerun_log.md](docs/rerun_log.md) | 全新資料夾獨立重跑紀錄（2026-12-19，AI 子代理） |
 | [skills/return-distribution-check/](skills/return-distribution-check/SKILL.md) | 可重用 AI skill 與兩次使用案例 |
 
 ## 已知問題
@@ -104,7 +105,8 @@ SPY: n=1400 sd=1.2836% skew=-0.52 exkurt=11.89 JB p=0
 - 只有 SPY 一檔；結論不可外推到個股或其他市場。
 - SPY 與 S&P 500 指數 2026-06-26 一筆 −0.68 pp 差距尚未解釋（debug_log D-06）。
 - （2330 測試）TWSE 交叉驗證只涵蓋最近 24 個月，更早期間的 Yahoo 非交易日陳舊列無法檢出（debug_log D-04）。
-- 尚未由非作者依本 README 獨立重跑（排在 12/17 前）。
+- FRED 的 `fredgraph.csv` 可能被所在網路封鎖（2026-12-19 重跑時回 403）；`run_all.py` 會在抓 VIX 時中斷，請換網路重試。
+- 2026-12-19 由 3 個 AI 子代理（不是真人）在全新資料夾依本 README 重跑：R 44/44、單元測試 19 項、skill 三案例皆通過；線上步驟因 FRED 403 未能照原樣完成，確定性與真人非作者操作仍待驗證。詳見 [docs/rerun_log.md](docs/rerun_log.md)。
 
 ## 授權
 

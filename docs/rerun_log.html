@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>獨立重跑紀錄</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#5c5c5c;--line:#e3e3e3;--soft:#f6f6f4;--accent:#c86400}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--muted:#a0a0a0;--line:#2e2e2e;--soft:#1d1d1d;--accent:#ff9a3c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.top{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:8px;font-size:14px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+a{color:var(--accent)}
+h1{font-size:28px;line-height:1.35;margin:24px 0 12px}
+h2{font-size:22px;margin:32px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:24px 0 8px}
+h4,h5,h6{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{padding-left:24px;margin:0 0 12px}
+li{margin-bottom:4px}
+code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:14px;font-family:Consolas,"Courier New",monospace}
+pre{background:var(--soft);padding:12px 14px;border-radius:4px;overflow-x:auto}
+pre code{padding:0;background:none}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--accent);background:var(--soft);color:var(--muted)}
+blockquote p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.meta{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="../index.htm">&larr; 回專題首頁</a><span>原始檔：<a href="rerun_log.md">docs/rerun_log.md</a></span></div>
+<h1>獨立重跑紀錄</h1>
+<p><strong>日期</strong>：2026-12-19（約 21:27 起） <strong>執行者</strong>：3 個 AI 子代理（Claude Code subagent），各自在全新、空白的資料夾以 <code>git clone --branch v1.0</code> 取得 repo，只依 README 與 SKILL.md 操作，不讀作者本機的副本。 <strong>注意</strong>：這是 AI 子代理代為重跑，<strong>不是</strong>組員以外的真人操作；README 的可讀性對真人新手是否足夠，仍未經真人驗證。</p>
+<p><strong>環境</strong>：Windows 11、Git Bash、Python 3.14.4（全新 venv，<code>pip install -r requirements.txt</code> 全數成功，版本與 pin 一致）、R 4.6.1。</p>
+<h2>結果總表</h2>
+<div class="tbl"><table><thead><tr><th>重跑</th><th>範圍</th><th>結果</th></tr></thead><tbody><tr><td>A</td><td>步驟 1 線上分析、步驟 2 R 檢核、步驟 3 單元測試</td><td>步驟 2 <code>44 / 44 checks passed</code>、步驟 3 <code>Ran 19 tests ... OK</code>。步驟 1 照原樣<strong>失敗</strong>（FRED 回 403，見下）；以 Yahoo <code>^VIX</code>、<code>^GSPC</code> 暫代 FRED 後可跑完</td></tr><tr><td>B</td><td>步驟 1／1' 確定性、步驟 3、步驟 4 skill</td><td>步驟 3 OK（19 項）。skill 三案例符合文件：正常案例 exit 0、旗標 <code>FAT_TAILS, CLUSTERING</code>；重複日期 exit 2（<code>STOPPED: 3 duplicate dates</code>）；過短檔 exit 2（99 筆 &lt; 250），兩個異常案例都沒有計算任何統計量。步驟 1／1' 因 FRED 403 無法執行，<strong>確定性未驗證</strong></td></tr><tr><td>C</td><td>網站與文件</td><td>34 個 .html／.htm／.md 中 105 個相對連結，0 個壞連結；GitHub Pages 抽查 12 個檔案（首頁、報告、簡報、LICENSE、renv.lock、文件、3 張 SVG）全部 HTTP 200；<code>md_to_html.py</code> 重產的 HTML 與已提交版本只差換行符號；<code>r/renv.lock</code> 為合法 JSON，含 MASS 與 jsonlite</td></tr></tbody></table></div>
+<h2>與 README 預期輸出的差異（重跑 A，資料延伸到 2026-12-18）</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>README（11-24 下載）</th><th>重跑</th></tr></thead><tbody><tr><td>訓練期 n／sd</td><td>1400／1.2836%</td><td>1400／1.2685%</td></tr><tr><td>超額峰態</td><td>11.89</td><td>12.38</td></tr><tr><td>樣本外 k=3</td><td>observed 0.0100、常態低估 x3.70</td><td>observed 0.0100、x3.70（相同）</td></tr><tr><td>2,000 日視窗超出 3σ</td><td>30／預期 5.4</td><td>29／預期 5.4</td></tr></tbody></table></div>
+<p>數字隨資料視窗滾動小幅移動，結論方向不變：三視窗皆拒絕常態，3σ 極端日約為常態預期的 5 倍以上。重跑 A 的 VIX 與指數改用 Yahoo 資料，<strong>VIX 條件分析（17.8% vs 1.3%）未在重跑中驗證</strong>。</p>
+<h2>發現的問題與處理</h2>
+<div class="tbl"><table><thead><tr><th>#</th><th>問題</th><th>處理</th></tr></thead><tbody><tr><td>1</td><td>FRED <code>fredgraph.csv</code> 對這台電腦回 403（Akamai 封鎖；FRED 首頁正常）。<code>run_all.py</code> 先抓 VIX，失敗就整支中斷，SPY 也算不出來</td><td>屬外部網路限制，程式未改（改用其他資料來源會改變分析口徑）。README「已知問題」加註，並說明可換網路重試</td></tr><tr><td>2</td><td>全新 clone 沒有 <code>data/raw/</code>，<code>--offline</code> 無法第一次就用</td><td>README 註明必須先成功跑過步驟 1</td></tr><tr><td>3</td><td>Git Bash 找不到 <code>Rscript</code></td><td>README 補上 PATH 說明與完整路徑範例</td></tr><tr><td>4</td><td>步驟 4 的 <code>make_test_inputs.py</code> 需要 2330.TW 的 raw，預設只抓 SPY</td><td>README 補上先跑 <code>python python/run_all.py --tickers 2330.TW</code></td></tr><tr><td>5</td><td>venv 啟動只寫了 cmd 與 macOS/Linux 寫法</td><td>README 補 Git Bash 寫法</td></tr><tr><td>6</td><td>Windows（autocrlf）重跑 <code>md_to_html.py</code> 會讓 git 顯示 HTML 有改動（只差換行）</td><td>記錄於此，未改</td></tr><tr><td>7</td><td>步驟 5 活頁簿對帳未在重跑中測試（需 Excel）</td><td>維持選用</td></tr></tbody></table></div>
+<h2>尚待真人驗證</h2>
+<ul><li>在 FRED 可連線的網路下，重跑步驟 1、1' 並比對兩次輸出是否逐位元相同。</li><li>由組員以外的真人照 README 操作一次。</li></ul>
+</div>
+</body>
+</html>
