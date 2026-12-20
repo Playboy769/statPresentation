@@ -7,6 +7,7 @@
 | `modVT.bas` | 主程式（VBA 模組）：抓 Yahoo 價格、計算報酬與統計量、畫表與圖 |
 | `SheetTickerVolatility_Code.txt` | 工作表事件碼：改 TICKER／PERIOD／FREQ 後自動重算 |
 | `build.ps1` | 從空白活頁簿建出 `Ticker Volatility.xlsm` |
+| `G19_Ticker_Volatility.xlsm` | 可直接使用的活頁簿，第一個工作表「README」為完整使用說明與操作流程圖 |
 
 ## 建置
 

@@ -37,7 +37,7 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <div class="top"><a href="../index.htm">&larr; 回專題首頁</a><span>原始檔：<a href="README.md">product/README.md</a></span></div>
 <h1>Ticker Volatility 活頁簿（產品原始碼）</h1>
 <p>本專題的主軸之一。輸入任一 Yahoo 代號，即可看到該檔股票的波動輪廓。</p>
-<div class="tbl"><table><thead><tr><th>檔案</th><th>內容</th></tr></thead><tbody><tr><td><code>modVT.bas</code></td><td>主程式（VBA 模組）：抓 Yahoo 價格、計算報酬與統計量、畫表與圖</td></tr><tr><td><code>SheetTickerVolatility_Code.txt</code></td><td>工作表事件碼：改 TICKER／PERIOD／FREQ 後自動重算</td></tr><tr><td><code>build.ps1</code></td><td>從空白活頁簿建出 <code>Ticker Volatility.xlsm</code></td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>檔案</th><th>內容</th></tr></thead><tbody><tr><td><code>modVT.bas</code></td><td>主程式（VBA 模組）：抓 Yahoo 價格、計算報酬與統計量、畫表與圖</td></tr><tr><td><code>SheetTickerVolatility_Code.txt</code></td><td>工作表事件碼：改 TICKER／PERIOD／FREQ 後自動重算</td></tr><tr><td><code>build.ps1</code></td><td>從空白活頁簿建出 <code>Ticker Volatility.xlsm</code></td></tr><tr><td><code>G19_Ticker_Volatility.xlsm</code></td><td>可直接使用的活頁簿，第一個工作表「README」為完整使用說明與操作流程圖</td></tr></tbody></table></div>
 <h2>建置</h2>
 <p>需 Windows＋Excel，且在信任中心勾選「信任存取 VBA 專案物件模型」：</p>
 <pre><code>powershell -STA -File product\build.ps1 -OutPath &quot;C:\path\Ticker Volatility.xlsm&quot;</code></pre>
