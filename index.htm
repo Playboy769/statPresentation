@@ -121,7 +121,12 @@
   h3.blk { font-size: 20px; margin: 34px 0 10px; }
   h3.blk:first-of-type { margin-top: 18px; }
   .videobox video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; background: #000; }
-  @media (max-width: 600px) { .brand b, .brand h1 { font-size: 16px; } header.hero { padding: 40px 0 36px; } th, td { padding: 6px; font-size: 14px; } }
+  .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 44px; }
+  .hero-row .statement-en { margin-bottom: 0; }
+  .dl { text-align: right; font-size: 22px; font-weight: 700; color: var(--accent); text-decoration: none; padding-bottom: 2px; }
+  .dl small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+  .dl:hover { color: var(--fg); }
+  @media (max-width: 600px) { .brand b, .brand h1 { font-size: 16px; } header.hero { padding: 40px 0 36px; } .dl { text-align: left; } th, td { padding: 6px; font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -132,8 +137,13 @@
 
 <header class="hero">
   <div class="col">
-    <p class="statement">讓一般投資人用簡單統計<br>看懂二級市場波動</p>
-    <p class="statement-en">Reading market volatility with simple statistics</p>
+    <div class="hero-row">
+      <div class="hero-title">
+        <p class="statement">讓一般投資人用簡單統計<br>看懂二級市場波動</p>
+        <p class="statement-en">Reading market volatility with simple statistics</p>
+      </div>
+      <a class="dl" href="product/G19_Ticker_Volatility.xlsm" download>下載 Excel 活頁簿<small>G19_Ticker_Volatility.xlsm　86 KB</small></a>
+    </div>
     <p class="meta">115-1 程式設計與統計軟體　分組期末專題　｜　統計二 陳韋齊、統計二 林家萱　｜　授課教師：吳漢銘 老師　｜　頁面更新：2026-12-21</p>
   </div>
 </header>
