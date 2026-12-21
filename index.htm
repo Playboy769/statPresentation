@@ -60,23 +60,6 @@
   pre { background: var(--soft); padding: 12px 14px; border-radius: 4px; overflow-x: auto; font-size: 14px; }
   footer { color: var(--muted); font-size: 14px; padding: 28px 0 40px; }
 
-  /* 封面：捲動驅動的文字串流（改寫自 ObsidianUI Text Reel，純 JS、無外部套件） */
-  .text-stream { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; text-align: center; padding: 8px 16px 0; }
-  .text-stream__title { margin: 0; font-size: clamp(.85rem, 2vw, 1.05rem); font-weight: 400; color: var(--muted); letter-spacing: .08em; }
-  .text-stream__viewport { position: relative; width: 100%; flex-shrink: 0; overflow: hidden; text-align: center;
-    height: calc(var(--ts-size) * 2.2); font-size: var(--ts-size);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); }
-  .text-stream__track { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column;
-    font-weight: 700; line-height: 1.1; color: var(--accent); will-change: transform; }
-  .text-stream__copy { display: flex; flex-direction: column; }
-  .text-stream__item { padding: 6px 0; white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) {
-    .text-stream__viewport { display: flex; align-items: center; -webkit-mask-image: none; mask-image: none; }
-    .text-stream__track { position: relative; transform: none !important; }
-    .text-stream__copy + .text-stream__copy { display: none; }
-    }
-
   /* 首頁／章節切換：有 JS 時一次只顯示一個章節，沒有 JS 就是一整頁 */
   .js .chapter-only { display: none; }
   .js.is-chapter .chapter-only { display: block; }
@@ -96,16 +79,13 @@
   h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.15; letter-spacing: .01em; margin: 0 0 14px; }
   .sub { font-size: clamp(16px, 2vw, 20px); font-weight: 700; color: var(--muted); letter-spacing: .06em; margin: 0 0 8px; }
   .meta { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #aaa; }
-  .text-stream__track { font-weight: 300; }
-  .text-stream__title { font-size: 12px; font-weight: 300; letter-spacing: .2em; color: #aaa; }
   .menu { max-width: 960px; margin: 0 auto; padding: 8px 16px 72px; }
   .menu h2 { font-size: 12px; font-weight: 700; color: #aaa; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 28px; }
   .menu-list { list-style: none; margin: 0; padding: 0; }
   .menu-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 8px; align-items: baseline;
-               padding: 10px 0; text-decoration: none; color: var(--fg); }
+               padding: 8px 0; text-decoration: none; color: var(--fg); }
   .menu-item .num { font-size: 14px; font-weight: 700; color: #bbb; letter-spacing: .04em; font-variant-numeric: tabular-nums; transition: color .25s ease; }
   .menu-item .t { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: .01em; transition: color .25s ease, letter-spacing .25s ease; }
-  .menu-item .d { grid-column: 2; font-size: 13px; font-weight: 600; color: #999; letter-spacing: .04em; margin-top: 2px; }
   .menu-item:hover .t, .menu-item:focus-visible .t { color: var(--accent); letter-spacing: .04em; }
   .menu-item:hover .num, .menu-item:focus-visible .num { color: var(--accent); }
   .menu-item:focus-visible { outline: none; }
@@ -121,12 +101,8 @@
   section, .js.is-chapter section.active { border-bottom: 0; }
   h2 { font-weight: 700; }
   footer { letter-spacing: .06em; }
-  .text-stream { align-items: flex-start; text-align: left; max-width: 960px; margin: 0 auto; padding: 24px 16px 0; }
-  .text-stream__viewport { text-align: left; }
-  .text-stream__title { margin-bottom: 4px; }
   header.hero .meta { margin-top: 20px; padding-bottom: 8px; }
   @media (max-width: 600px) { h1 { font-size: 24px; } .sub { font-size: 17px; } th, td { padding: 6px; font-size: 14px; } }
-  .text-stream { --ts-size: clamp(1.7rem, 6vw, 3.6rem); }
 </style>
 </head>
 <body>
@@ -137,35 +113,22 @@
     <h1>Ticker Volatility 個股波動活頁簿</h1>
     <p class="sub">讓一般投資人用簡單統計看懂二級市場波動</p>
   </div>
-  <div class="text-stream" id="textStream">
-    <p class="text-stream__title">Four things are all you need to read a stock's volatility</p>
-    <div class="text-stream__viewport" id="tsViewport">
-      <div class="text-stream__track" id="tsTrack">
-        <div class="text-stream__copy" id="tsCopy">
-          <div class="text-stream__item">Mean</div>
-          <div class="text-stream__item">Standard Deviation</div>
-          <div class="text-stream__item">Proportion</div>
-          <div class="text-stream__item">Actual Counts</div>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="wrap">
-    <p class="meta">授課教師：吳漢銘 老師　｜　頁面更新：2026-12-21　｜　向下捲動，文字會改變速度與方向 ↓</p>
+    <p class="meta">授課教師：吳漢銘 老師　｜　頁面更新：2026-12-21</p>
   </div>
 </header>
 
 <div class="menu" id="home" aria-label="章節選單">
-  <h2>Contents　章節</h2>
+  <h2>Contents</h2>
   <ul class="menu-list">
-    <li><a class="menu-item" href="#summary"><span class="num">1</span><span class="t">專題摘要</span><span class="d">要解決什麼問題、怎麼做、主要發現</span></a></li>
-    <li><a class="menu-item" href="#team"><span class="num">2</span><span class="t">成員與分工</span><span class="d">兩位組員負責的項目與交叉審查</span></a></li>
-    <li><a class="menu-item" href="#demo"><span class="num">3</span><span class="t">作品展示</span><span class="d">活頁簿畫面、讀法與重點圖表</span></a></li>
-    <li><a class="menu-item" href="#report"><span class="num">4</span><span class="t">報告與媒體</span><span class="d">書面報告、簡報與影片</span></a></li>
-    <li><a class="menu-item" href="#code"><span class="num">5</span><span class="t">程式與資料</span><span class="d">GitHub、資料來源與重建指令</span></a></li>
-    <li><a class="menu-item" href="#history"><span class="num">6</span><span class="t">合作歷程</span><span class="d">非同步協作紀錄與專案時程</span></a></li>
-    <li><a class="menu-item" href="#ai"><span class="num">7</span><span class="t">AI 協作</span><span class="d">使用的 AI 工具與人為查核</span></a></li>
-    <li><a class="menu-item" href="#cite"><span class="num">8</span><span class="t">公開與引用</span><span class="d">授權、引用方式與已知問題</span></a></li>
+    <li><a class="menu-item" href="#summary"><span class="num">1</span><span class="t">專題摘要</span></a></li>
+    <li><a class="menu-item" href="#team"><span class="num">2</span><span class="t">成員與分工</span></a></li>
+    <li><a class="menu-item" href="#demo"><span class="num">3</span><span class="t">作品展示</span></a></li>
+    <li><a class="menu-item" href="#report"><span class="num">4</span><span class="t">報告與媒體</span></a></li>
+    <li><a class="menu-item" href="#code"><span class="num">5</span><span class="t">程式與資料</span></a></li>
+    <li><a class="menu-item" href="#history"><span class="num">6</span><span class="t">合作歷程</span></a></li>
+    <li><a class="menu-item" href="#ai"><span class="num">7</span><span class="t">AI 協作</span></a></li>
+    <li><a class="menu-item" href="#cite"><span class="num">8</span><span class="t">公開與引用</span></a></li>
   </ul>
 </div>
 
@@ -285,7 +248,7 @@
   <ul class="links">
     <li>書面報告：<a href="report/Report.pdf">Report.pdf</a>（<a href="report/Report.docx">Word 版</a>）</li>
     <li>簡報：<a href="slides/G19_Slides.pdf">G19_Slides.pdf</a>（15 頁）</li>
-    <li class="todo">影片雲端連結（Google 雲端硬碟，檢視者權限）：待補連結</li>
+    <li>影片：<span class="vid">G19_Video.mp4</span>（約 204 MB，超過 GitHub 單檔上限，放在交件資料夾 media/）</li>
     <li class="todo">字幕或文字稿：待補</li>
   </ul>
   <div class="pager"><a href="#demo">← 3 作品展示</a><a href="#code">5 程式與資料 →</a></div>
@@ -296,7 +259,6 @@
   <h2><span class="n">5</span>程式與資料</h2>
   <ul class="links">
     <li>GitHub：<a href="https://github.com/Playboy769/statPresentation">github.com/Playboy769/statPresentation</a></li>
-    <li>交件版本：<a href="https://github.com/Playboy769/statPresentation/releases/tag/v1.3">v1.3</a>（內容定版 commit <a href="https://github.com/Playboy769/statPresentation/commit/c947c87f6fa48a23599725873a703ae4b4f5c990"><code>c947c87</code></a>；較早的 <a href="https://github.com/Playboy769/statPresentation/releases/tag/v1.2">v1.2</a> 的書面報告封面與分工表仍是空白，網站日期也未更新）</li>
     <li>專案說明與重現步驟：<a href="README.html">README.md</a></li>
     <li>獨立重跑紀錄（12/19，由 AI 子代理執行，非真人）：<a href="docs/rerun_log.html">docs/rerun_log.md</a></li>
     <li>資料字典與整合紀錄：<a href="docs/data_dictionary.html">docs/data_dictionary.md</a></li>
@@ -320,7 +282,6 @@ python -m unittest discover -s python/tests</pre>
 <!-- 6 -->
 <section id="history">
   <h2><span class="n">6</span>合作歷程</h2>
-  <p>本組沒有召開正式會議，以下為實際的非同步協作紀錄（依 GitHub commit 歷史整理，完整紀錄見 <a href="https://github.com/Playboy769/statPresentation/commits/main">commit 列表</a>）。組員之間的 LINE 文字討論未另行整理。</p>
   <div class="tbl"><table>
     <thead><tr><th>日期</th><th>方式</th><th class="l">內容與決議</th></tr></thead>
     <tbody>
@@ -400,65 +361,6 @@ python -m unittest discover -s python/tests</pre>
   <div class="wrap">本頁內容僅供課程學習，不構成投資建議。最後更新：2026-12-21。</div>
 </footer>
 
-<script>
-/* 封面文字串流：由 ObsidianUI Text Reel（React + GSAP）改寫成純 JavaScript。
-   捲動會改變串流的速度與方向；停止捲動後逐漸回到基本速度。尊重 prefers-reduced-motion。 */
-(function () {
-  var viewport = document.getElementById('tsViewport');
-  var track = document.getElementById('tsTrack');
-  var first = document.getElementById('tsCopy');
-  if (!viewport || !track || !first) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var BASE = 0.6, MAX_BOOST = 12;
-  var y = 0, distance = 0, vel = BASE, target = BASE, lastDir = 1, lastScroll = window.scrollY;
-  var timer = null, visible = true, last = performance.now();
-
-  function wrap(v, lo, hi) { var r = hi - lo; return ((v - lo) % r + r) % r + lo; }
-
-  function layout() {
-    distance = first.offsetHeight;
-    var h = viewport.offsetHeight;
-    if (!distance || !h) return;
-    var need = Math.max(2, Math.ceil(h / distance) + 2);
-    var copies = track.querySelectorAll('.text-stream__copy');
-    for (var i = copies.length; i < need; i++) {
-      var c = first.cloneNode(true); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
-    }
-    y = wrap(y, -distance, 0);
-  }
-
-  function tick(now) {
-    var dt = Math.min(now - last, 64); last = now;
-    if (visible && distance) {
-      vel += (target - vel) * 0.14;
-      y = wrap(y + vel * (dt / (1000 / 60)), -distance, 0);
-      track.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
-    }
-    requestAnimationFrame(tick);
-  }
-
-  function push(delta) {
-    if (!delta) return;
-    var dir = delta > 0 ? -1 : 1;
-    lastDir = dir;
-    target = dir * Math.min(MAX_BOOST, BASE + Math.pow(Math.abs(delta), 1.2) * 0.08);
-    clearTimeout(timer);
-    timer = setTimeout(function () { target = lastDir * BASE; }, 120);
-  }
-
-  window.addEventListener('wheel', function (e) { push(e.deltaY); }, { passive: true });
-  window.addEventListener('scroll', function () { var n = window.scrollY; push(n - lastScroll); lastScroll = n; }, { passive: true });
-  window.addEventListener('resize', layout);
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(layout); ro.observe(viewport); ro.observe(first); }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(viewport);
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  layout();
-  requestAnimationFrame(tick);
-})();
-</script>
 <script>
 /* 首頁／章節切換：網址 #summary 等於進入章節，#home 或沒有 hash 是首頁。 */
 (function () {
