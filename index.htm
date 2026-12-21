@@ -69,9 +69,7 @@
   .js:not(.is-chapter) nav.toc, .js:not(.is-chapter) main { display: none; }
   .js.is-chapter section { display: none; }
   .js.is-chapter section.active { display: block; border-bottom: 0; }
-  .js.is-chapter section.active .pager { display: flex; }
-  .pager { display: none; }
-  @media print { .js header.hero, .js .menu, .js nav.toc, .js main, .js section { display: block !important; } .pager { display: none !important; } }
+  @media print { .js header.hero, .js .menu, .js nav.toc, .js main, .js section { display: block !important; } }
   /* 首頁風格：暖灰底、頂部細列、大字導言、細線分隔的章節清單 */
   :root { --bg: #f1efeb; --fg: #1d1d1b; --muted: #6a6a66; --line: #d8d5ce; --soft: #e8e5de; --accent: #d1591f; }
   @media (prefers-color-scheme: dark) { :root { --bg: #141414; --fg: #e8e8e8; --muted: #a0a0a0; --line: #2e2e2e; --soft: #1d1d1d; --accent: #ff9a3c; } }
@@ -100,9 +98,6 @@
   nav.toc a:hover { color: var(--fg); border-bottom: 0; }
   nav.toc a.cur { color: var(--fg); }
   nav.toc .home-link { color: var(--accent); }
-  .pager { display: flex; justify-content: space-between; gap: 12px; padding: 36px 0 24px; font-size: 15px; }
-  .pager a { font-weight: 700; color: var(--muted); text-decoration: none; transition: color .2s ease; }
-  .pager a:hover { color: var(--accent); }
   section, .js.is-chapter section.active { border-bottom: 0; }
   h2 { font-weight: 700; }
   header.hero .meta { padding-bottom: 0; }
@@ -126,6 +121,13 @@
   .dl { text-align: right; font-size: 22px; font-weight: 700; color: var(--accent); text-decoration: none; padding-bottom: 2px; }
   .dl small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
   .dl:hover { color: var(--fg); }
+  .side-nav { position: fixed; top: 50%; transform: translateY(-50%); display: none; flex-direction: column; align-items: center; gap: 2px;
+              width: 104px; text-align: center; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 400; z-index: 4; transition: color .2s ease; }
+  .side-nav .ar { font-size: 64px; font-weight: 300; line-height: 1; }
+  .side-nav.l { left: max(40px, calc((100vw - 960px) / 2 - 150px)); } .side-nav.r { right: max(40px, calc((100vw - 960px) / 2 - 150px)); }
+  .side-nav:hover { color: var(--accent); }
+  .js.is-chapter .side-nav.on { display: flex; }
+  @media (max-width: 1300px) { .js.is-chapter .side-nav.on { display: none; } }
   @media (max-width: 600px) { .brand b, .brand h1 { font-size: 16px; } header.hero { padding: 40px 0 36px; } .dl { text-align: left; } th, td { padding: 6px; font-size: 14px; } }
 </style>
 </head>
@@ -179,6 +181,9 @@
   </div>
 </nav>
 
+<a class="side-nav l" id="navPrev" href="#home" aria-label="上一章"><span class="ar">&#8249;</span><span class="lb"></span></a>
+<a class="side-nav r" id="navNext" href="#home" aria-label="下一章"><span class="ar">&#8250;</span><span class="lb"></span></a>
+
 <main class="wrap">
 
 <!-- 1 -->
@@ -191,7 +196,6 @@
     <div class="card"><h4>痛點</h4><p>只有模糊的「波動感」，不知道漲跌算不算異常</p></div>
     <div class="card"><h4>方法</h4><p>Excel VBA 產品＋Python 分析＋R 獨立驗算</p></div>
   </div>
-  <div class="pager"><a href="#home">← 回首頁</a><a href="#team">2 成員與分工 →</a></div>
 </section>
 
 <!-- 2 -->
@@ -207,7 +211,6 @@
       <tr><td>統計二 林家萱</td><td>AI 協作與整合溝通</td><td class="l"><a href="skills/return-distribution-check/SKILL.html">skills/</a>、<a href="docs/ai_workflow.html">AI 文件</a>、網站、簡報</td><td>統計二 陳韋齊</td></tr>
     </tbody>
   </table></div>
-  <div class="pager"><a href="#summary">← 1 專題摘要</a><a href="#demo">3 作品展示 →</a></div>
 </section>
 
 <!-- 3 -->
@@ -270,7 +273,6 @@
     <div class="card"><div class="stat">3／3</div><p>活頁簿實際執行與 Python 重算對帳一致</p></div>
   </div>
   <p>測試項目與證據見 <a href="docs/test_plan.html">docs/test_plan.md</a>、<a href="results/tables/r_check_SPY.csv">r_check_SPY.csv</a>、<a href="docs/evidence/workbook_vs_python_SPY_20261124.json">活頁簿對帳紀錄</a>。</p>
-  <div class="pager"><a href="#team">← 2 成員與分工</a><a href="#report">4 報告與媒體 →</a></div>
 </section>
 
 <!-- 4 -->
@@ -349,7 +351,6 @@
       <p><span class="ts">06:13</span><span>本片為真人錄製、無 AI 配音，片尾附上參考文獻與 AI 使用揭露。 †</span></p>
       <p><span class="ts">06:19</span><span>謝謝大家，我們是第十九組。</span></p>
   </details>
-  <div class="pager"><a href="#demo">← 3 作品展示</a><a href="#code">5 程式與資料 →</a></div>
 </section>
 
 <!-- 5 -->
@@ -374,7 +375,6 @@
   <pre>python python/run_all.py
 Rscript r/verify.R SPY
 python -m unittest discover -s python/tests</pre>
-  <div class="pager"><a href="#report">← 4 報告與媒體</a><a href="#history">6 合作歷程 →</a></div>
 </section>
 
 <!-- 6 -->
@@ -407,7 +407,6 @@ python -m unittest discover -s python/tests</pre>
     <li><a href="docs/debug_log.html">除錯紀錄 debug_log.md</a></li>
     <li><a href="docs/vibe_coding_log.html">版本歷程 vibe_coding_log.md</a></li>
   </ul>
-  <div class="pager"><a href="#code">← 5 程式與資料</a><a href="#ai">7 AI 協作 →</a></div>
 </section>
 
 <!-- 7 -->
@@ -428,7 +427,6 @@ python -m unittest discover -s python/tests</pre>
   <div class="callout">
     <strong>人為決策與驗證</strong>：研究問題、標的 SPY、三種視窗、FRED 交叉驗證來源都由組員決定。AI 產出的數字一律經 R 重算與活頁簿實際輸出查核。AI 曾誤以為活頁簿讀未調整收盤價，對帳時發現並修正。
   </div>
-  <div class="pager"><a href="#history">← 6 合作歷程</a><a href="#cite">8 公開與引用 →</a></div>
 </section>
 
 <!-- 8 -->
@@ -450,7 +448,6 @@ python -m unittest discover -s python/tests</pre>
     <li>已知問題：活頁簿依賴 Yahoo 非官方介面，介面改版時可能無法取得資料；只分析 SPY 一檔，結論不能直接推廣到個股。</li>
     <li>文件頁面（.html）由同名的 Markdown 原始檔以 <code>python python/md_to_html.py</code> 產生；修改 .md 後重跑即可更新。</li>
   </ul>
-  <div class="pager"><a href="#ai">← 7 AI 協作</a><a href="#home">回首頁 →</a></div>
 </section>
 
 </main>
@@ -475,6 +472,16 @@ python -m unittest discover -s python/tests</pre>
     secs.forEach(function (s) { s.classList.toggle('active', s === target); });
     links.forEach(function (a) { a.classList.toggle('cur', !!target && a.getAttribute('href') === '#' + id); });
     root.classList.toggle('is-chapter', !!target);
+    var ids = [].map.call(secs, function (x) { return x.id; });
+    var k = target ? ids.indexOf(target.id) : -1;
+    function lab(x) { return x.querySelector('h2').textContent.replace(/^(\d+)/, '$1 '); }
+    function set(el, sec, home, homeLabel) {
+      el.classList.toggle('on', !!target && (sec || home));
+      el.setAttribute('href', sec ? '#' + sec.id : '#home');
+      el.querySelector('.lb').textContent = sec ? lab(sec) : homeLabel;
+    }
+    set(document.getElementById('navPrev'), k > 0 ? secs[k - 1] : null, true, '首頁');
+    set(document.getElementById('navNext'), k >= 0 && k < secs.length - 1 ? secs[k + 1] : null, false, '');
     document.title = (target ? target.querySelector('h2').textContent.replace(/^\d+/, '').trim() + '｜' : '') + 'Ticker Volatility｜用簡單統計看懂二級市場波動';
     window.scrollTo(0, 0);
   }
