@@ -106,6 +106,21 @@
   section, .js.is-chapter section.active { border-bottom: 0; }
   h2 { font-weight: 700; }
   header.hero .meta { padding-bottom: 0; }
+  .spot .tag { display: block; font-family: Georgia, "Times New Roman", "Noto Serif", serif; font-size: 13px; letter-spacing: .08em; color: var(--accent); margin-bottom: 4px; }
+  .spot .menu-item { padding: 30px 0 32px; }
+  .spot .menu-item .t { font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; color: var(--accent); }
+  .spot .menu-item .d { font-size: 16px; color: var(--fg); }
+  .spot .menu-item:hover .t { color: var(--fg); }
+  details.transcript { margin: 18px 0 8px; }
+  details.transcript summary { cursor: pointer; font-weight: 700; font-size: 17px; padding: 6px 0; }
+  details.transcript summary:hover { color: var(--accent); }
+  .transcript .note { color: var(--muted); font-size: 14px; margin: 10px 0 14px; }
+  .transcript p { margin: 0 0 10px; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; }
+  .transcript .ts { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 2px; }
+  .videobox { max-width: 860px; margin: 8px 0 18px; color: var(--muted); font-size: 15px; }
+  h3.blk { font-size: 20px; margin: 34px 0 10px; }
+  h3.blk:first-of-type { margin-top: 18px; }
+  .videobox video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; background: #000; }
   @media (max-width: 600px) { .brand b, .brand h1 { font-size: 16px; } header.hero { padding: 40px 0 36px; } th, td { padding: 6px; font-size: 14px; } }
 </style>
 </head>
@@ -128,7 +143,7 @@
     <ul class="menu-list">
       <li><a class="menu-item" href="#summary"><span class="t">專題摘要</span><span class="d">輸入代號就能取得價格，只用平均、標準差、比例與實際次數，在一頁看懂股票的波動；以 SPY 驗證，極端日比常態預期多出 5.6 倍。</span></a></li>
       <li><a class="menu-item" href="#team"><span class="t">成員與分工</span><span class="d">兩位組員各自負責的項目、對應產出與交叉審查人。</span></a></li>
-      <li><a class="menu-item" href="#demo"><span class="t">作品展示</span><span class="d">活頁簿實際畫面、各區塊的讀法，以及 SPY 的重點發現。</span></a></li>
+      <li class="spot"><a class="menu-item" href="#demo"><span class="tag">Spotlight</span><span class="t">作品展示</span><span class="d">活頁簿實際畫面、各區塊的讀法，以及 SPY 的重點發現。</span></a></li>
       <li><a class="menu-item" href="#report"><span class="t">報告與媒體</span><span class="d">書面報告、簡報與影片。</span></a></li>
       <li><a class="menu-item" href="#code"><span class="t">程式與資料</span><span class="d">GitHub 連結、資料來源與授權，以及重建全部結果的指令。</span></a></li>
       <li><a class="menu-item" href="#history"><span class="t">合作歷程</span><span class="d">依 GitHub 紀錄整理的協作過程與專案時程圖。</span></a></li>
@@ -251,12 +266,79 @@
 <!-- 4 -->
 <section id="report">
   <h2><span class="n">4</span>報告與媒體</h2>
+
+  <h3 class="blk">報告</h3>
   <ul class="links">
     <li>書面報告：<a href="report/Report.pdf">Report.pdf</a>（<a href="report/Report.docx">Word 版</a>）</li>
     <li>簡報：<a href="slides/G19_Slides.pdf">G19_Slides.pdf</a>（15 頁）</li>
-    <li>影片：<span class="vid">G19_Video.mp4</span>（約 204 MB，超過 GitHub 單檔上限，放在交件資料夾 media/）</li>
-    <li>文字稿：<span class="tr">G19_Video_Transcript.txt</span>（放在交件資料夾 media/）</li>
   </ul>
+
+  <h3 class="blk">媒體</h3>
+  <div class="videobox">影片檔約 204 MB，超過 GitHub 單檔上限，網站版不內嵌播放；請見交件資料夾 media/G19_Video.mp4。</div>
+  <ul class="links">
+    <li>影片：<span class="vid">G19_Video.mp4</span>（約 204 MB，超過 GitHub 單檔上限，放在交件資料夾 media/）</li>
+    <li>文字稿：全文見下方；純文字檔 <span class="tr">G19_Video_Transcript.txt</span> 放在交件資料夾 media/</li>
+  </ul>
+  <details class="transcript">
+    <summary>影片文字稿（全文，約 6 分 23 秒）</summary>
+    <p class="note" style="display:block">依錄音語音辨識產生，再對照簡報校正人名、術語與數字；標 † 的句子聽不清楚，內容依簡報用語推定。</p>
+      <p><span class="ts">00:00</span><span>大家好，我們是第十九組，我們的組員有林家萱與陳韋齊。</span></p>
+      <p><span class="ts">00:04</span><span>我是林家萱，本片將由我做講解，穿插陳韋齊的操作畫面，分工詳見片尾。</span></p>
+      <p><span class="ts">00:11</span><span>我們的 Ticker Volatility 個股波動活頁簿，解決投資人只靠直覺看漲跌、專業軟體難懂、課本假設又脫節的問題。</span></p>
+      <p><span class="ts">00:20</span><span>SPY 近兩千日超過三個標準差有三十天，是常態預期五點四天的五到六倍，</span></p>
+      <p><span class="ts">00:28</span><span>且集中在危機年。我們希望用簡單的 Excel 搭配統計，看懂日常波動與極端風險。</span></p>
+      <p><span class="ts">00:35</span><span>資料在 2026 年 11 月 24 日取自兩個獨立來源、三份資料集，分別為 Yahoo Finance 的 SPY 含息調整價 2,512 日為主分析，搭配 FRED 的 S&amp;P 500 與 CBOE VIX。</span></p>
+      <p><span class="ts">00:51</span><span>SPY 與大盤相關 0.997，差距來自除息日。如果遇到重複日，即停止。</span></p>
+      <p><span class="ts">00:59</span><span>架構主要分為兩線，分別為 Excel VBA 抓價、記錄指紋，與 Python 主分析，而 R 重算 44 項並對帳活頁簿。 †</span></p>
+      <p><span class="ts">01:09</span><span>方法總共分為三種。第一種為三視窗檢測：超額峰態、常態檢定與平方報酬檢定。 †</span></p>
+      <p><span class="ts">01:17</span><span>第二種為，我們把 2,000 天依時間切成前 70% 估參數、後 30% 當作沒看過的未來資料做驗證。</span></p>
+      <p><span class="ts">01:26</span><span>結果，常態模型對三個標準差極端日的預測低估了 3.7 倍。</span></p>
+      <p><span class="ts">01:31</span><span>而最後一種為 VIX 壓力檢定，我們透過前一日的 VIX 是否超過 25.85 做分層檢定，防止洩漏。 †</span></p>
+      <p><span class="ts">01:38</span><span>最後，我們的界定假設為：採簡單報酬，VIX 只談相關、不推因果。 †</span></p>
+      <p><span class="ts">01:44</span><span>接下來我們來看實錄於 Windows Excel 的操作畫面。 †</span></p>
+      <p><span class="ts">01:48</span><span>輸入 SPY、2000 與日頻率 D，VBA 便會抓價並輸出六大區域。（影片口說為 Vanguard S&amp;P 500 ETF，實際標的為 SPY）</span></p>
+      <p><span class="ts">01:56</span><span>此時我們取消隱藏 Manifest，可見資料輸出、視覺化。</span></p>
+      <p><span class="ts">02:01</span><span>接著我們放大來看重點。</span></p>
+      <p><span class="ts">02:12</span><span>日常 SD 為 1.22%；右側長條圖中標示最後一日的漲幅是正 4.71%，約 3.86 SD，屬於最極端的 1.5%。 †</span></p>
+      <p><span class="ts">02:23</span><span>而下方的 DAYS INSIDE 實際為 80.4%、95.6% 以及 98.6%。</span></p>
+      <p><span class="ts">02:30</span><span>平常平穩、極端偏多的情況。 †</span></p>
+      <p><span class="ts">02:33</span><span>而最右側最大單日跌幅為負 10.94%，漲幅為正 10.50%。連漲能追嗎？ †</span></p>
+      <p><span class="ts">02:44</span><span>STREAK LENGTH 只算次數除以次數，對照 55.1% 會漲的不公平銅板。</span></p>
+      <p><span class="ts">02:50</span><span>SPY 連漲三天後再漲 53.9%，就與平常的 55.1% 無異。</span></p>
+      <p><span class="ts">02:56</span><span>因此兩比例 z 檢定判斷為隨機，連漲未必續漲。 †</span></p>
+      <p><span class="ts">03:01</span><span>再來我們來看研究結果。</span></p>
+      <p><span class="ts">03:03</span><span>三視窗全拒絕常態；2,000 日超額峰態是 13.29，SW 檢定 p 值極小。 †</span></p>
+      <p><span class="ts">03:10</span><span>超過 3 SD 的天數為常態的 5.2 到 5.6 倍，僅佔 1.5%，卻貢獻了 27.6% 到 40.2% 的總波動。</span></p>
+      <p><span class="ts">03:20</span><span>當我們拿掉這 30 天，累計報酬將會由 209% 變為 304%。</span></p>
+      <p><span class="ts">03:27</span><span>樣本外，常態低估 3 SD 達 3.7 倍，此時我們用的是二項檢定，p 等於 0.006。</span></p>
+      <p><span class="ts">03:34</span><span>t 分布雖然沒有被拒絕，但測試期較為平靜，</span></p>
+      <p><span class="ts">03:38</span><span>1、2 SD 被高估。高 VIX 隔日超過 2 SD 達 17.8%，為平靜期 1.3% 的 13.7 倍， †</span></p>
+      <p><span class="ts">03:47</span><span>此時 p 小於 10 的負 29 次方。</span></p>
+      <p><span class="ts">03:50</span><span>接著我們來看驗證的部分，我們透過 Python、R 與活頁簿三者逐格來做對照。 †</span></p>
+      <p><span class="ts">03:57</span><span>首先，Python 19 項單元測試全過，其中包含手算例以及禁看當日 VIX。</span></p>
+      <p><span class="ts">04:05</span><span>再來是 R 獨立重算，44 項全符合，t 分布自由度僅差 0.7%。</span></p>
+      <p><span class="ts">04:12</span><span>最後為 PowerShell 實跑活頁簿副本，與 Python 逐格比對後，三視窗 SD 與天數全部一致。</span></p>
+      <p><span class="ts">04:20</span><span>接下來為我們與 AI 協作的部分。我們透過 Claude Code 搭配 Opus 5.5，無付費 API，</span></p>
+      <p><span class="ts">04:28</span><span>從 Define 到 Reflect 的流程，由人把關問題與來源，交叉對帳也抓出兩個真實錯誤。 †</span></p>
+      <p><span class="ts">04:36</span><span>分別為 D-04：台積電比對證交所，發現雅虎在休市日補入前日收盤價，造成假的零報酬，</span></p>
+      <p><span class="ts">04:44</span><span>因此新增了 drop non-trading 排除。</span></p>
+      <p><span class="ts">04:47</span><span>第二個為 D-07：首次對帳天數差 1 到 5 天，</span></p>
+      <p><span class="ts">04:52</span><span>追查 VBA，才修正 AI 誤判的 close 為含息調整價 adjclose。 †</span></p>
+      <p><span class="ts">04:57</span><span>修正後三邊完全對齊。</span></p>
+      <p><span class="ts">05:02</span><span>最後，可重用技能 return-distribution-check 設三道閘門，分別為零重複、無缺值，</span></p>
+      <p><span class="ts">05:09</span><span>樣本至少 250 日、變異數大於 0，且禁止自行宣告正確。</span></p>
+      <p><span class="ts">05:15</span><span>正常的台積電資料回傳 exit code 0，並標記厚尾與群聚。 †</span></p>
+      <p><span class="ts">05:20</span><span>植入三筆重複日的異常檔，則回傳 exit code 2，拒絕計算，避免產出錯誤的圖表。</span></p>
+      <p><span class="ts">05:27</span><span>總結一句，我們的核心結論為：SD 看典型一天，極端風險看 DAYS INSIDE 的實際比例。 †</span></p>
+      <p><span class="ts">05:35</span><span>研究也回饋產品四項改進的地方，分別為並列常態預期、加極端波動佔比、VIX 警示與銅板預期。 †</span></p>
+      <p><span class="ts">05:44</span><span>這部分也誠實揭露了我們的限制：產品限於 Windows、Excel 與非官方的 Yahoo，僅 SPY 單一標的與單次切分，</span></p>
+      <p><span class="ts">05:54</span><span>t 分布未被拒絕並不代表精準。 †</span></p>
+      <p><span class="ts">05:57</span><span>另外，分工上，陳韋齊負責 VBA、Python、R 與測試，</span></p>
+      <p><span class="ts">06:01</span><span>我則負責問題與統計設計、AI 協作、網站、簡報，以及本片的製作。 †</span></p>
+      <p><span class="ts">06:07</span><span>完整的程式重現指令與授權清單，皆在 GitHub 與 index.htm 網站上。 †</span></p>
+      <p><span class="ts">06:13</span><span>本片為真人錄製、無 AI 配音，片尾附上參考文獻與 AI 使用揭露。 †</span></p>
+      <p><span class="ts">06:19</span><span>謝謝大家，我們是第十九組。</span></p>
+  </details>
   <div class="pager"><a href="#demo">← 3 作品展示</a><a href="#code">5 程式與資料 →</a></div>
 </section>
 
